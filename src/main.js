@@ -55,25 +55,30 @@ pega.addEventListener('pointerdown', e => { if (!barra) return; pega.setPointerC
 pega.addEventListener('pointermove', e => { if (!antigo || !barra) return; const r = pega.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, a = Math.atan2(antigo[1] - cy, antigo[0] - cx), b = Math.atan2(e.clientY - cy, e.clientX - cx); let d = b - a; if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; const dt = Math.max(8, e.timeStamp - antigo[2]) / 1000; barra.e.giro -= d; barra.e.vel = limita(-d / dt, -16, 16); antigo = [e.clientX, e.clientY, e.timeStamp]; });
 const larga = () => { antigo = null; if (barra) barra.e.preso = false; }; pega.addEventListener('pointerup', larga); pega.addEventListener('pointercancel', larga);
 
-const palco1 = { cx: .715, cy: .5, fa: .77 };
+const palco1 = { cx: .715, cy: .5, fa: .77 }, cenaAbre = $('.abre'), palcoFim = $('.fim .palco');
+// no celular: onde comeca e quanto mede o espaco livre entre os botoes e a folha seguinte
+const espacoAbre = () => { const f = textoAbre.offsetTop + textoAbre.offsetHeight + 8; return [f, Math.max(150, cenaAbre.offsetHeight - f - 84)]; };
+// mede 100svh, a altura que nao muda quando a barra do navegador some
+const sonda = document.createElement('div'); sonda.className = 'sonda'; document.body.append(sonda); let altCanvas = 0;
 function posiciona() { // a anilha ocupa o espaço que sobra ao lado do título
-  if (movel()) { pega.removeAttribute('style'); return; }
+  if (movel()) { const [f, l] = espacoAbre(), d = l * .94; Object.assign(pega.style, { width: d + 'px', left: W * .47 + 'px', right: 'auto', top: f + (l - d) / 2 + 'px', bottom: 'auto' }); return; }
+  pega.style.bottom = '';
   const dir = Math.max(...$$('h1 .ln>span').map(s => { const g = document.createRange(); g.selectNodeContents(s); return g.getBoundingClientRect().right; })), ini = dir + W * .03, d = Math.min(H * .61, (W - ini) / 1.05);
   palco1.cx = (ini + d * .425) / W; palco1.fa = d / .94 / H; Object.assign(pega.style, { width: d + 'px', left: palco1.cx * W - d / 2 + 'px', right: 'auto', top: H * palco1.cy - d / 2 + 'px' });
 }
 function mira(qual, r) {
-  const a = barra.alvo, m = movel(); barra.e.modo = qual; barra.desloca(qual === 'abre' ? -scrollY / H * .55 : r.top > 0 ? r.top / H : Math.min(0, r.bottom - H) / H);
+  const a = barra.alvo, m = movel(); barra.e.modo = qual; barra.desloca(qual === 'abre' ? -scrollY / H * (m ? 1 : .55) : r.top > 0 ? r.top / H : m && qual === 'fim' ? palcoFim.getBoundingClientRect().top / H : Math.min(0, r.bottom - H) / H);
   if (qual === 'abre') {
     const p = limita(-r.top / H); let { cx, cy, fa } = palco1, fl = .95;
-    if (m) { const f = textoAbre.offsetTop + textoAbre.offsetHeight + r.top + scrollY, livre = Math.max(150, H - f - 46); cx = .47; cy = (f + 8 + livre / 2) / H; fa = livre / H; fl = .9; }
+    if (m) { const [f, livre] = espacoAbre(); cx = .47; cy = (f + livre / 2) / H; fa = livre / H; fl = .9; }
     Object.assign(a, { yaw: 2.16 - p * .5, pitch: .09 + p * .12, lx: 3.1, ly: 0, larg: 2.25, alt: 2.12, fl, fa, cx, cy });
   } else if (qual === 'metodo') {
     const s = passoDe(prog(r)), frente = suave(limita((s - 4.3) / .5)), baixo = Math.max(...passos.map(x => x.offsetTop + x.offsetHeight)), topoY = Math.min(baixo + 10, H * .5), livre = H - topoY - 74; barra.e.passo = s; const cyB = (topoY + livre / 2) / H;
     const rep = suave(limita((s - 2) / .25)) * (1 - suave(limita((s - 2.8) / .2)));
     Object.assign(a, { yaw: mistura((m ? 1.02 : .5) + s * .03, Math.PI / 2, frente), pitch: mistura(.13, .02, frente), lx: mistura(m ? .35 : .25, 3.1, frente), ly: mistura(rep * .25, 0, frente), larg: mistura(m ? 4.9 : 8.1, 2.15, frente), alt: mistura(2.7, 2.14, frente), fl: m ? .98 : .94, fa: mistura(.98, .94, frente) * livre / H, cx: .5, cy: cyB });
   } else {
-    const p = prog(r), q = suave(limita(p / .8)), alto = (textoFim.offsetTop - 70) / H, livre = Math.max(.2, alto - 70 / H);
-    Object.assign(a, { yaw: mistura(2.5, Math.PI / 2, q), pitch: mistura(.16, 0, q), lx: 3.1, ly: 0, larg: mistura(3, 2.1, q), alt: mistura(2.5, 2.1, q), fl: .9, fa: livre, cx: .5, cy: 78 / H + livre / 2 });
+    const p = prog(r), q = suave(limita(p / .8)), alto = (textoFim.offsetTop - 70) / H, livreG = Math.max(.2, alto - 70 / H), livreM = textoFim.offsetTop - 86, livre = m ? livreM / H : livreG, cy = m ? (72 + livreM / 2) / H : 78 / H + livreG / 2;
+    Object.assign(a, { yaw: mistura(2.5, Math.PI / 2, q), pitch: mistura(.16, 0, q), lx: 3.1, ly: 0, larg: mistura(3, 2.1, q), alt: mistura(2.5, 2.1, q), fl: .9, fa: livre, cx: .5, cy });
   }
 }
 
@@ -99,7 +104,7 @@ function quadro(ms) {
   const t = ms / 1000, dt = antes ? Math.min(.05, t - antes) : .016; if (quieto && antes && !mexeu) return; antes = t; mexeu = false;
   mira(melhor, caixa); if (ultima !== melhor) { barra.pular(); ultima = melhor; } barra.quadro(t, dt, quieto);
 }
-function mede() { const w = innerWidth, h = innerHeight; if (w === W && Math.abs(h - H) < 110 && H && movel()) { sujo = mexeu = true; return; } W = w; H = h; barra?.tamanho(w, h); posiciona(); sujo = mexeu = true; }
+function mede() { const w = innerWidth, cel = w <= 900, h = cel && sonda.offsetHeight || innerHeight, ht = cel ? Math.max(h, tela.clientHeight) : h; if (w === W && Math.abs(h - H) < 110 && ht === altCanvas && H && movel()) { sujo = mexeu = true; return; } W = w; H = h; altCanvas = ht; barra?.tamanho(w, h, ht); posiciona(); sujo = mexeu = true; }
 addEventListener('scroll', () => { sujo = mexeu = true; }, { passive: true }); addEventListener('resize', mede); document.fonts?.ready.then(() => { posiciona(); sujo = mexeu = true; });
 if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => barra?.mouse(e.clientX / W * 2 - 1, e.clientY / H * 2 - 1), { passive: true });
 if (quieto) caneta.style.display = 'none'; mede(); requestAnimationFrame(quadro);

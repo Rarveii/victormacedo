@@ -74,9 +74,10 @@ export function criarBarra(canvas, { movel = false } = {}) {
   const sombras = [[2.75, 2, 2.5], [-2.75, 2, 2.5], [0, 7.4, .75]].map(([x, w, d]) => { const m = new Mesh(new PlaneGeometry(w, d).rotateX(-Math.PI / 2), mSombra); m.position.x = x; chao.add(m); return m; });
 
   const novo = () => ({ yaw: 2, pitch: .1, lx: 3.2, ly: 0, larg: 2.3, alt: 2.3, fl: .5, fa: .8, cx: .5, cy: .5 }), alvo = novo(), v = novo();
-  const e = { passo: 0, modo: 'abre', risco: 1, tempo: 0, giro: 0, vel: 0, preso: false }, r = { s: 0, flex: 0, sobe: 0 }; let W = 1, H = 1, desl = 0, mx = 0, my = 0, rx = 0, ry = 0, entrada = 0;
+  const e = { passo: 0, modo: 'abre', risco: 1, tempo: 0, giro: 0, vel: 0, preso: false }, r = { s: 0, flex: 0, sobe: 0 }; let W = 1, H = 1, desl = 0, mx = 0, my = 0, rx = 0, ry = 0, entrada = 0, HT = 1;
 
-  function tamanho(w, h) { W = w; H = h; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, movel ? 1.75 : 2)); renderer.setSize(w, h, false); camera.aspect = w / h; }
+  // ht: altura real da tela de desenho; no celular passa de h quando a barra do navegador some
+  function tamanho(w, h, ht = h) { W = w; H = h; HT = ht; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, movel ? 1.75 : 2)); renderer.setSize(w, ht, false); camera.aspect = w / h; }
 
   function pose(t, dt, quieto) {
     const metodo = e.modo === 'metodo'; r.s += (e.passo - r.s) * (quieto ? 1 : 1 - Math.exp(-dt * 7)); const s = metodo ? r.s : 9;
@@ -104,7 +105,7 @@ export function criarBarra(canvas, { movel = false } = {}) {
       pose(t, dt, quieto);
       const yaw = v.yaw + rx * .07, pitch = v.pitch + ry * .04, asp = W / H, vis = Math.max(v.alt / v.fa, v.larg / v.fl / asp), dist = vis / (2 * Math.tan(camera.fov * Math.PI / 360)) * (e.modo === 'abre' ? mistura(1.25, 1, entrada) : 1);
       const ax = v.lx, ay = v.ly; camera.position.set(ax + Math.sin(yaw) * Math.cos(pitch) * dist, ay + Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(ax, ay, 0);
-      camera.setViewOffset(W, H, (.5 - v.cx) * W, (.5 - v.cy - desl) * H, W, H); camera.updateProjectionMatrix(); renderer.render(cena, camera);
+      camera.setViewOffset(W, H, (.5 - v.cx) * W, (.5 - v.cy - desl) * H, W, HT); camera.updateProjectionMatrix(); renderer.render(cena, camera);
     }
   };
 }
