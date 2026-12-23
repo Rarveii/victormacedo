@@ -11,7 +11,19 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261223">
+<style>
+.fim .palco{position:sticky}
+.fim-foto{display:none}
+.fim-av{display:block;width:84px;height:84px;margin:0 auto 18px;border-radius:50%;object-fit:cover;border:1.5px solid #c8ac7880;box-shadow:0 10px 30px #0006}
+@media (min-width:1280px){
+  .fim-av{display:none}
+  .fim-foto{display:block;position:absolute;z-index:0;left:max(24px,calc(50% - 740px));bottom:0;height:min(80vh,820px,calc((50vw - 330px) / .72));width:auto;pointer-events:none;
+    -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 96%),linear-gradient(to left,transparent 0,#000 16%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to bottom,#000 62%,transparent 96%),linear-gradient(to left,transparent 0,#000 16%);mask-composite:intersect;
+    filter:drop-shadow(0 30px 60px #0008)}
+  .fim .fim-t,.fim footer{position:relative;z-index:1}
+}</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Victor Macedo","jobTitle":"Acadêmico de Educação Física","affiliation":{"@type":"CollegeOrUniversity","name":"Universidade Estadual da Paraíba"},"telephone":"+55 83 98875-7495","sameAs":["https://www.instagram.com/victormacedo_2/"]}
 </script>
@@ -169,6 +181,6 @@
 </div></div></section>
 
 </main>
-<script src="app.js" defer></script>
+<script src="app.js?v=20261223" defer></script>
 </body>
 </html>

@@ -96,16 +96,3 @@ section{position:relative;scroll-margin-top:40px}section[data-cena]{z-index:1}.f
 }
 @media(max-width:380px){.marca span{font-size:16px}.bt-p{padding:0 14px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
-
-/* foto no convite final */
-.fim .palco{position:sticky}
-.fim-foto{display:none}
-.fim-av{display:block;width:84px;height:84px;margin:0 auto 18px;border-radius:50%;object-fit:cover;border:1.5px solid #c8ac7880;box-shadow:0 10px 30px #0006}
-@media (min-width:1280px){
-  .fim-av{display:none}
-  .fim-foto{display:block;position:absolute;z-index:0;left:max(24px,calc(50% - 740px));bottom:0;height:min(80vh,820px,calc((50vw - 330px) / .72));width:auto;pointer-events:none;
-    -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 96%),linear-gradient(to left,transparent 0,#000 16%);-webkit-mask-composite:source-in;
-    mask-image:linear-gradient(to bottom,#000 62%,transparent 96%),linear-gradient(to left,transparent 0,#000 16%);mask-composite:intersect;
-    filter:drop-shadow(0 30px 60px #0008)}
-  .fim .fim-t,.fim footer{position:relative;z-index:1}
-}
