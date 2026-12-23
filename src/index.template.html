@@ -18,10 +18,7 @@
 .fim-av{display:block;width:84px;height:84px;margin:0 auto 18px;border-radius:50%;object-fit:cover;border:1.5px solid #c8ac7880;box-shadow:0 10px 30px #0006}
 @media (min-width:1280px){
   .fim-av{display:none}
-  .fim-foto{display:block;position:absolute;z-index:0;left:max(24px,calc(50% - 740px));bottom:0;height:min(80vh,820px,calc((50vw - 330px) / .72));width:auto;pointer-events:none;
-    -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 96%),linear-gradient(to left,transparent 0,#000 16%);-webkit-mask-composite:source-in;
-    mask-image:linear-gradient(to bottom,#000 62%,transparent 96%),linear-gradient(to left,transparent 0,#000 16%);mask-composite:intersect;
-    filter:drop-shadow(0 30px 60px #0008)}
+  .fim-foto{display:block;position:absolute;z-index:0;right:calc(50% + 340px);bottom:0;width:min(calc(50vw - 364px),600px);height:min(80vh,820px);object-fit:contain;object-position:right bottom;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 96%);mask-image:linear-gradient(to bottom,#000 62%,transparent 96%)}
   .fim .fim-t,.fim footer{position:relative;z-index:1}
 }</style>
 <script type="application/ld+json">
