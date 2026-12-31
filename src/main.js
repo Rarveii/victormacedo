@@ -35,8 +35,8 @@ const mensagem = () => { const f = $('[name=fase]:checked').value, o = $('[name=
 $$('[name=fase],[name=onde]').forEach(i => i.addEventListener('change', mensagem)); mensagem();
 
 // planos
-const PLANOS = { mensal: [100, 'Pix único. Um mês de acompanhamento completo.'], bimestral: [125, 'Pix único. Sai a R$ 62,50 por mês, com economia de R$ 75.'], trimestral: [150, 'Pix único. Completa um ciclo inteiro, até a reavaliação, por menos de R$ 2 por dia.'] };
-const valor = $('[data-valor]'), detalhe = $('[data-detalhe]'), quero = $('[data-plano]'); let vAtual = 150, corrida = 0;
+const PLANOS = { mensal: [150, 'Pix único. Um mês de acompanhamento completo.'], bimestral: [250, 'Pix único. Sai a R$ 125 por mês, com economia de R$ 50.'], trimestral: [300, 'Pix único. Sai a R$ 100 por mês e completa um ciclo inteiro, até a reavaliação.'] };
+const valor = $('[data-valor]'), detalhe = $('[data-detalhe]'), quero = $('[data-plano]'); let vAtual = 300, corrida = 0;
 const plano = () => { const k = $('[name=plano]:checked').value, [v, d] = PLANOS[k]; detalhe.textContent = d; quero.textContent = `Quero o ${k}`; quero.href = zap(`Oi, Victor! Vim pelo seu site e quero o plano ${k}, de R$ ${v}. Como começamos?`); const de = vAtual, t0 = performance.now(), n = ++corrida; const p = t => { if (n !== corrida) return; const q = quieto ? 1 : limita((t - t0) / 600); vAtual = mistura(de, v, 1 - (1 - q) ** 4); valor.textContent = Math.round(vAtual); if (q < 1) requestAnimationFrame(p); }; requestAnimationFrame(p); };
 $$('[name=plano]').forEach(i => i.addEventListener('change', plano)); plano(); $('.pla-l').addEventListener('submit', e => e.preventDefault());
 
